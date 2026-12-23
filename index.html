@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroSmart AI - Smart Agriculture Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div id="lang-bar">
+  <span>🌐 Language:</span>
+  <button class="lang-btn active" onclick="setLang('en',this)">English</button>
+  <button class="lang-btn" onclick="setLang('hi',this)">हिंदी</button>
+  <button class="lang-btn" onclick="setLang('te',this)">తెలుగు</button>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">Agro<span>Smart</span> AI</div>
+  <button class="nav-btn active" id="nav-home" onclick="showPage('home',this)">🏡 Home</button>
+  <button class="nav-btn" id="nav-dashboard" onclick="showPage('dashboard',this)">📊 Dashboard</button>
+  <button class="nav-btn" id="nav-stages" onclick="showPage('stages',this)">🌱 Crop Stages</button>
+  <button class="nav-btn" id="nav-disease" onclick="showPage('disease',this)">🔬 Disease Detection</button>
+  <button class="nav-btn" id="nav-schemes" onclick="showPage('schemes',this)">🏛️ Govt. Schemes</button>
+  <div class="nav-spacer"></div>
+  <button class="nav-pill" id="nav-budget" onclick="showPage('budget',null)">💰 Crop Budget</button>
+</nav>
+
+<!-- BREADCRUMB / BACK BAR -->
+<div id="breadcrumb-bar">
+  <button class="back-btn" id="back-btn-el" onclick="goBack()"><span>←</span> Back</button>
+  <div class="breadcrumb-trail">
+    <span class="bc-home" onclick="showPage('home',null)">🏡 Home</span>
+    <span class="bc-sep">›</span>
+    <span class="bc-item active" id="bc-current">Page</span>
+  </div>
+</div>
+
+<!-- =================== HOME =================== -->
+<div id="home" class="page active">
+  <section id="home-hero">
+    <div class="hero-particles"></div>
+    <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+      <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+      <div class="leaf"></div><div class="leaf"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag" id="hero-tag">🌾 AI-Powered Smart Agriculture</div>
+      <h1 class="hero-title" id="hero-title">Empowering Every <span>Farmer</span> with Intelligence</h1>
+      <p class="hero-sub" id="hero-sub">Plan smarter crops, detect diseases instantly, track budgets, and access government schemes — all in one platform designed for India's farmers.</p>
+      <button class="btn-primary" id="hero-btn1" onclick="showPage('dashboard',null)">📊 View Dashboard</button>
+      <button class="btn-outline" id="hero-btn2" onclick="showPage('disease',null)">🔬 Detect Disease</button>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-grid">
+        <div class="hero-img-card"><div class="img-emoji">🌾</div><div class="img-label" id="hero-img-1">Wheat Fields</div></div>
+        <div class="hero-img-card"><div class="img-emoji">🚜</div><div class="img-label" id="hero-img-2">Modern Farming</div></div>
+        <div class="hero-img-card"><div class="img-emoji">🌿</div><div class="img-label" id="hero-img-3">Rice Paddies</div></div>
+        <div class="hero-img-card"><div class="img-emoji">🤖</div><div class="img-label" id="hero-img-4">AI Analysis</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="stats-section">
+    <div class="stat-item"><span class="stat-num" data-target="6">0</span><div class="stat-label" id="stat-label-1">States Covered</div></div>
+    <div class="stat-item"><span class="stat-num" data-target="60">0</span><div class="stat-label" id="stat-label-2">Crops Monitored</div></div>
+    <div class="stat-item"><span class="stat-num" data-target="95">0</span><div class="stat-label" id="stat-label-3">% Disease Accuracy</div></div>
+    <div class="stat-item"><span class="stat-num" data-target="25">0</span><div class="stat-label" id="stat-label-4">Govt. Schemes</div></div>
+  </div>
+  <section class="section-wrap" style="background:#fff">
+    <h2 class="section-title" id="features-title">Everything a Farmer Needs</h2>
+    <p class="section-sub" id="features-sub">AI-driven tools built for real farm challenges</p>
+    <div class="features-grid">
+      <div class="feature-card" onclick="showPage('dashboard',null)"><div class="feature-icon">📊</div><div class="feature-title" id="feature-title-1">Smart Dashboard</div><div class="feature-desc" id="feature-desc-1">State-wise crop profit analytics with animated charts</div></div>
+      <div class="feature-card" onclick="showPage('budget',null)"><div class="feature-icon">💰</div><div class="feature-title" id="feature-title-2">Budget Planner</div><div class="feature-desc" id="feature-desc-2">Step-by-step crop budgets from seeds to market</div></div>
+      <div class="feature-card" onclick="showPage('stages',null)"><div class="feature-icon">🌱</div><div class="feature-title" id="feature-title-3">Crop Stages</div><div class="feature-desc" id="feature-desc-3">Visual timeline with daily care reminders and tips</div></div>
+      <div class="feature-card" onclick="showPage('disease',null)"><div class="feature-icon">🔬</div><div class="feature-title" id="feature-title-4">Disease Detection</div><div class="feature-desc" id="feature-desc-4">Upload crop photos for instant AI diagnosis</div></div>
+      <div class="feature-card" onclick="showPage('schemes',null)"><div class="feature-icon">🏛️</div><div class="feature-title" id="feature-title-5">Govt. Schemes</div><div class="feature-desc" id="feature-desc-5">Central and state subsidies, loans & welfare schemes</div></div>
+      <div class="feature-card" onclick="toggleChat()"><div class="feature-icon">🤖</div><div class="feature-title" id="feature-title-6">AI Chatbot</div><div class="feature-desc" id="feature-desc-6">Ask any farming question and get smart answers 24/7</div></div>
+    </div>
+  </section>
+  <section class="section-wrap" style="background:var(--cream)">
+    <h2 class="section-title" id="quotes-title">Farmer Wisdom</h2>
+    <p class="section-sub" id="quotes-sub">Voices from the field</p>
+    <div class="quotes-grid">
+      <div class="quote-card"><div class="quote-mark">"</div><div class="quote-text" id="quote-text-1">The farmer is the only man in our economy who buys everything at retail, sells everything at wholesale, and pays the freight both ways.</div><div class="quote-author" id="quote-author-1">— John F. Kennedy</div></div>
+      <div class="quote-card"><div class="quote-mark">"</div><div class="quote-text" id="quote-text-2">Agriculture is the noblest of all alchemy; for it turns earth, and even manure, into gold, conferring upon its cultivator the additional reward of health.</div><div class="quote-author" id="quote-author-2">— Paul Chatfield</div></div>
+      <div class="quote-card"><div class="quote-mark">"</div><div class="quote-text" id="quote-text-3">The discovery of agriculture was the first big step toward a civilized life. Now, with AI, we take the next big leap forward together for a better tomorrow.</div><div class="quote-author" id="quote-author-3">— AgroSmart Vision</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== DASHBOARD =================== -->
+<div id="dashboard" class="page">
+  <div id="dashboard-page">
+    <div class="dash-header">
+      <div>
+        <div class="dash-title" id="dash-title">📊 Crop Analytics Dashboard</div>
+        <p style="color:#666;margin-top:5px;font-size:13px" id="dash-sub">State-wise major & minor crop profitability</p>
+      </div>
+      <select class="state-select" id="state-select" onchange="updateDashboard()">
+        <option value="maharashtra">Maharashtra</option>
+        <option value="telangana">Telangana</option>
+        <option value="tamilnadu">Tamil Nadu</option>
+        <option value="up">Uttar Pradesh</option>
+        <option value="ap">Andhra Pradesh</option>
+        <option value="kerala">Kerala</option>
+      </select>
+    </div>
+    <div class="kpi-row" id="kpi-row"></div>
+    <div class="dash-grid" id="dash-grid"></div>
+  </div>
+</div>
+
+<!-- =================== BUDGET =================== -->
+<div id="budget" class="page">
+  <div id="budget-page">
+    <div class="page-header">
+      <h2 id="budget-title">💰 Crop Budget Planner</h2>
+      <p id="budget-sub">Select your state and click any crop for a detailed step-by-step budget breakdown</p>
+    </div>
+    <div class="state-tabs" id="budget-tabs"></div>
+    <div class="crops-grid" id="budget-crops"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="budget-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('budget-modal')">✕</button>
+    <button class="modal-back-btn" id="budget-back-btn" onclick="closeModal('budget-modal')">← Back to Crops</button>
+    <div id="budget-modal-body"></div>
+  </div>
+</div>
+
+<!-- =================== CROP STAGES =================== -->
+<div id="stages" class="page">
+  <div id="stages-page">
+    <div class="page-header">
+      <h2 id="stages-title">🌱 Crop Growth Stages</h2>
+      <p id="stages-sub">Track every stage of your crop from seed to harvest — with tips and daily reminders</p>
+    </div>
+    <div class="search-row">
+      <input class="search-input" id="stages-search" placeholder="🔍 Search crop name..." oninput="renderStagesCrops()">
+      <select class="state-select" id="stages-state" onchange="renderStagesCrops()">
+        <option value="all" id="state-all-opt">All States</option>
+        <option value="maharashtra">Maharashtra</option>
+        <option value="telangana">Telangana</option>
+        <option value="tamilnadu">Tamil Nadu</option>
+        <option value="up">Uttar Pradesh</option>
+        <option value="ap">Andhra Pradesh</option>
+        <option value="kerala">Kerala</option>
+      </select>
+    </div>
+    <div class="crops-stage-grid" id="stages-grid"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="stages-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('stages-modal')">✕</button>
+    <button class="modal-back-btn" id="stages-back-btn" onclick="closeModal('stages-modal')">← Back to Crops</button>
+    <div id="stages-modal-body"></div>
+  </div>
+</div>
+
+<!-- =================== DISEASE DETECTION =================== -->
+<div id="disease" class="page">
+  <div id="disease-page">
+    <div class="page-header">
+      <h2 id="disease-title">🔬 AI Crop Disease Detection</h2>
+      <p id="disease-sub">Upload a photo of your affected crop and get instant AI diagnosis with a complete treatment plan</p>
+    </div>
+    <p style="text-align:center;color:#888;font-size:13px;margin-bottom:16px" id="disease-sample-label">Or click a sample disease below to test the system:</p>
+    <div class="sample-diseases" id="sample-diseases"></div>
+    <div class="upload-area" id="upload-area">
+      <input type="file" id="disease-file" accept="image/*"
+       onchange="runDiseaseScan(null,event)">
+      <div class="upload-icon-big">📸</div>
+      <h3 id="upload-title">Upload Crop Photo</h3>
+      <p id="upload-sub">Click to browse or drag & drop your image here<br><small id="upload-formats">Supports JPG, PNG, WEBP</small></p>
+    </div>
+    <div class="scan-progress" id="scan-progress">
+      <div style="text-align:center;margin-bottom:12px;font-weight:700;color:var(--green-dark)" id="scan-status">Analyzing image...</div>
+      <div class="scan-bar-wrap"><div class="scan-bar" id="scan-bar"></div></div>
+      <div class="scan-steps-row" id="scan-steps-row"></div>
+    </div>
+    <div class="disease-result" id="disease-result"></div>
+  </div>
+</div>
+
+<!-- =================== GOVT SCHEMES =================== -->
+<div id="schemes" class="page">
+  <div id="schemes-page">
+    <div class="page-header">
+      <h2 id="schemes-title">🏛️ Government Schemes for Farmers</h2>
+      <p id="schemes-sub">Central & State government schemes, subsidies, loans and welfare programs</p>
+    </div>
+    <div class="scheme-stats-row" id="scheme-stats"></div>
+    <div class="scheme-filters" id="scheme-filters">
+      <button class="filter-btn active" id="filter-all" onclick="filterSchemes('all',this)">All Schemes</button>
+      <button class="filter-btn" id="filter-central" onclick="filterSchemes('central',this)">🇮🇳 Central Govt.</button>
+      <button class="filter-btn" id="filter-state" onclick="filterSchemes('state',this)">🏛️ State Govt.</button>
+      <button class="filter-btn" id="filter-loan" onclick="filterSchemes('loan',this)">💳 Loans</button>
+      <button class="filter-btn" id="filter-subsidy" onclick="filterSchemes('subsidy',this)">🎁 Subsidies</button>
+      <button class="filter-btn" id="filter-insurance" onclick="filterSchemes('insurance',this)">🛡️ Insurance</button>
+    </div>
+    <div class="schemes-grid" id="schemes-grid"></div>
+  </div>
+</div>
+
+<!-- SCHEME DETAIL MODAL -->
+<div class="modal-overlay" id="scheme-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('scheme-modal')">✕</button>
+    <button class="modal-back-btn" id="scheme-back-btn" onclick="closeModal('scheme-modal')">← Back to Schemes</button>
+    <div id="scheme-modal-body"></div>
+  </div>
+</div>
+
+<!-- =================== CHATBOT =================== -->
+<div id="chatbot-fab">
+  <div class="chatbot-window" id="chatbot-window">
+    <div class="chat-header">
+      <div class="chat-avatar">🌾</div>
+      <div class="chat-header-info">
+        <h4 id="chat-title">AgroBot AI</h4>
+        <p><span class="chat-online">●</span> <span id="chat-subtitle">Online • Ask in any language</span></p>
+      </div>
+      <div class="chat-header-actions">
+        <button class="chat-hbtn" onclick="clearChat()" title="Clear">🗑️</button>
+        <button class="chat-hbtn" onclick="toggleChat()" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="chat-lang-bar">
+      <span>🌐</span>
+      <button class="clang-btn active" onclick="setChatLang('en',this)">English</button>
+      <button class="clang-btn" onclick="setChatLang('hi',this)">हिंदी</button>
+      <button class="clang-btn" onclick="setChatLang('te',this)">తెలుగు</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-suggestions" id="chat-sugg"></div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chat-input" placeholder="Ask anything about farming..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+  <div style="position:relative">
+    <button class="chat-toggle" onclick="toggleChat()">🌾</button>
+    <div class="chat-notif" id="chat-notif">1</div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
