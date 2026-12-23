@@ -4,3 +4,4 @@ Pillow>=10.0,<13.0
 tensorflow==2.22.0
 scikit-learn
 matplotlib
+gunicorn>=23.0,<24.0
